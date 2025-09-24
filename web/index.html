@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Microservices App</title>
+<style>body{font-family:system-ui,Arial;margin:2rem}pre,code{background:#f6f6f6;padding:.25rem .5rem;border-radius:6px}</style>
+<h1>Microservices App</h1>
+<p>Frontend (static) behind NGINX. Try <code>/api/health</code> and <code>/api/data</code>.</p>
+<p><button id=h>GET /api/health</button> <button id=d>GET /api/data</button></p>
+<pre id=o>Click a button…</pre>
+<script>
+const o=document.getElementById('o');
+document.getElementById('h').onclick=async()=>{o.textContent='Loading…';o.textContent=JSON.stringify(await (await fetch('/api/health')).json(),null,2)}
+document.getElementById('d').onclick=async()=>{o.textContent='Loading…';o.textContent=JSON.stringify(await (await fetch('/api/data')).json(),null,2)}
+</script>
